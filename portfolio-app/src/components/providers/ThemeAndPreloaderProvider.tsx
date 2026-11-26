@@ -13,7 +13,7 @@ const ThemeContext = createContext<ContextValue | null>(null);
 
 function readStoredTheme(): Theme {
   if (typeof window === "undefined") {
-    return "dark";
+    return "light";
   }
   try {
     const stored = localStorage.getItem("kp-theme");
@@ -21,11 +21,11 @@ function readStoredTheme(): Theme {
   } catch {
     /* ignore */
   }
-  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  return "light";
 }
 
 export function ThemeAndPreloaderProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
     const next = readStoredTheme();

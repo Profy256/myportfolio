@@ -7,8 +7,9 @@ import { useThemeContext } from "@/components/providers/ThemeAndPreloaderProvide
 const NAV_LINKS = [
   { href: "#home", label: "Home", index: "00" },
   { href: "#about", label: "About", index: "01" },
-  { href: "#portfolio", label: "Work", index: "02" },
-  { href: "#contact", label: "Contact", index: "03" },
+  { href: "#expertise", label: "Expertise", index: "02" },
+  { href: "#portfolio", label: "Work", index: "03" },
+  { href: "#contact", label: "Contact", index: "04" },
 ];
 
 export function AppHeader() {
@@ -89,7 +90,7 @@ export function AppHeader() {
                   Kafeero Proferious
                 </span>
                 <span className="block font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--ink-faint)]">
-                  Software engineer
+                  Software · Cloud · Security
                 </span>
               </span>
             </Link>
@@ -171,7 +172,7 @@ export function AppHeader() {
           <div
             className={[
               "mt-2 overflow-hidden rounded-2xl border border-[var(--line-strong)] bg-[var(--panel)] backdrop-blur-2xl transition-all duration-500 md:hidden",
-              mobileOpen ? "max-h-80 opacity-100" : "pointer-events-none max-h-0 border-transparent opacity-0",
+              mobileOpen ? "max-h-[26rem] opacity-100" : "pointer-events-none max-h-0 border-transparent opacity-0",
             ].join(" ")}
           >
             <nav aria-label="Mobile" className="flex flex-col p-2">

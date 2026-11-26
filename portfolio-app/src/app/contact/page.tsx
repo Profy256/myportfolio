@@ -30,7 +30,7 @@ export default function ContactPage() {
 
       <main className="relative scroll-mt-20 pt-20 px-4 pb-20 md:pb-28">
         <div className="mx-auto max-w-6xl">
-          <SectionHead eyebrow="Contact" title="Let's build something." note="Open to remote software engineering roles, contract work and collaborations. I reply to every message." />
+          <SectionHead eyebrow="Contact" title="Let's build something." note="Open to remote software engineering, cloud and security work — roles, contract projects and collaborations. I reply to every message." />
 
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-6 lg:gap-10">
             <div className="lg:col-span-2 space-y-5">

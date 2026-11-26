@@ -21,9 +21,9 @@ const Badge = dynamic(
 
 const ROLES = [
   "Full-stack engineer — Go, TypeScript, Next.js",
+  "Cloud & platform engineer — Docker, Linux, Cloudflare",
+  "Security engineer — ethical hacking, OWASP, hardening",
   "AI & data engineer — Python, Go, real-time systems",
-  "3D web creative — react-three, WebGL, motion",
-  "Multi-tenant SaaS architect — PostgreSQL, Docker",
 ];
 
 const MARQUEE = [
@@ -36,8 +36,10 @@ const MARQUEE = [
   "Docker",
   "Prisma",
   "Tailwind",
-  "React Native",
+  "Cloudflare",
   "Linux",
+  "Kali Linux",
+  "Burp Suite",
   "Supabase",
 ];
 
@@ -124,15 +126,18 @@ export function HeroSection() {
               </span>
             </h1>
 
-            <div className="mt-6 flex h-7 items-center font-mono text-[13px] text-[var(--ink-muted)] md:text-sm">
-              <span className="mr-2 text-[var(--glow-accent)]">›</span>
-              <span>{typed}</span>
-              <span className="ml-1 inline-block h-4 w-[2px] animate-pulse bg-[var(--glow-accent)]" />
+            <div className="mt-6 flex min-h-7 items-start gap-2 font-mono text-[13px] leading-snug text-[var(--ink-muted)] md:text-sm">
+              <span className="shrink-0 text-[var(--glow-accent)]">›</span>
+              <span className="min-w-0 break-words">
+                {typed}
+                <span className="ml-1 inline-block h-3.5 w-[2px] translate-y-0.5 animate-pulse bg-[var(--glow-accent)]" />
+              </span>
             </div>
 
             <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-[var(--ink-softer)]">
               I design and ship products end to end — architecture, interface and brand.
-              Marketplaces, AI platforms and developer tools that people actually use.
+              Marketplaces, AI platforms and developer tools that people actually use —
+              deployed on infrastructure I run, and tested the way an attacker would.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -155,7 +160,7 @@ export function HeroSection() {
           </div>
 
           {/* ---------------- 3d badge ---------------- */}
-          <div className="relative mx-auto h-[360px] w-full max-w-[440px] sm:h-[440px] lg:h-[540px]">
+          <div className="relative mx-auto h-[300px] w-full max-w-[440px] sm:h-[420px] lg:h-[540px]">
             <div
               aria-hidden
               className="absolute left-1/2 top-1/2 h-[70%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full blur-3xl"
@@ -172,10 +177,16 @@ export function HeroSection() {
               Go · Next.js
             </span>
             <span
+              className="absolute -right-2 top-[38%] hidden animate-floaty rounded-full border border-[var(--line-strong)] bg-[var(--panel)] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ink-muted)] backdrop-blur-md sm:block lg:-right-6"
+              style={{ animationDelay: "-1.2s" }}
+            >
+              Cloud · Docker
+            </span>
+            <span
               className="absolute -right-2 top-[68%] hidden animate-floaty rounded-full border border-[var(--line-strong)] bg-[var(--panel)] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ink-muted)] backdrop-blur-md sm:block lg:-right-6"
               style={{ animationDelay: "-2.4s" }}
             >
-              AI infra
+              Security
             </span>
             <span
               className="absolute bottom-[6%] left-0 hidden animate-floaty rounded-full border border-[var(--line-strong)] bg-[var(--panel)] px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--ink-muted)] backdrop-blur-md sm:block lg:-left-3"

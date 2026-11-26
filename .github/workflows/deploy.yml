@@ -32,6 +32,8 @@ jobs:
       - name: Build
         run: npm run build
         working-directory: portfolio-app
+        env:
+          NEXT_PUBLIC_BASE_PATH: /myportfolio
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

@@ -24,12 +24,15 @@ const FILTERS = [
   { value: "live", label: "Live" },
   { value: "ai", label: "AI & Data" },
   { value: "platform", label: "Platforms" },
+  { value: "cloud", label: "Cloud" },
+  { value: "security", label: "Security" },
   { value: "devtool", label: "Dev Tools" },
   { value: "oss", label: "Open Source" },
 ];
 
 interface ProjectCardProps {
   project: Project;
+  index: number;
   onOpen: (project: Project) => void;
 }
 
@@ -59,7 +62,7 @@ function useScrollReveal<T extends HTMLElement>() {
   return { ref, visible };
 }
 
-function ProjectCard({ project, onOpen }: ProjectCardProps) {
+function ProjectCard({ project, index, onOpen }: ProjectCardProps) {
 
   return (
     <div
@@ -78,25 +81,19 @@ function ProjectCard({ project, onOpen }: ProjectCardProps) {
           onOpen(project);
         }
       }}
-      className="spot-card group flex cursor-pointer flex-col gap-4 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-4 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 hover:shadow-glass"
+      style={{ animationDelay: `${Math.min(index, 6) * 50}ms` }}
+      className="spot-card group flex animate-card-in cursor-pointer flex-col gap-4 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-4 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1.5 hover:shadow-glass"
     >
-      {project.logo ? (
-        <div className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--space-raised)]">
-          <ProjectCover project={project} />
+      <div className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-xl border border-[var(--line)] bg-[var(--space-raised)]">
+        <ProjectCover project={project} />
+        {project.logo && (
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--space)]/80 via-[var(--space)]/10 to-transparent pointer-events-none" />
-          <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-            <Badge variant="accent">{project.tag}</Badge>
-            {project.live && <Badge variant="live">Live</Badge>}
-          </div>
+        )}
+        <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
+          <Badge variant="accent">{project.tag}</Badge>
+          {project.live && <Badge variant="live">Live</Badge>}
         </div>
-      ) : (
-        <div className="relative flex h-44 w-full items-center justify-center overflow-hidden rounded-xl px-4">
-          <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-            <Badge variant="accent">{project.tag}</Badge>
-            {project.live && <Badge variant="live">Live</Badge>}
-          </div>
-        </div>
-      )}
+      </div>
 
       <div className="flex flex-col gap-2">
         <h3 className="font-display text-[15px] font-semibold tracking-tight text-[var(--ink)] transition-colors group-hover:text-[var(--glow-accent)] md:text-base">
@@ -324,7 +321,7 @@ export function PortfolioSection() {
     <section id="portfolio" className="relative scroll-mt-24 px-5 py-20 md:px-8 md:py-28">
       <div className="mx-auto max-w-6xl">
         <SectionHead
-          eyebrow="02 — Work"
+          eyebrow="03 — Work"
           title={
             <>
               Selected <span className="serif-accent">work</span> &amp; proof.
@@ -333,14 +330,14 @@ export function PortfolioSection() {
           note="Hand-built products, the certifications behind them, and the tools I ship with."
         />
 
-        <div className="mb-8 inline-flex flex-wrap gap-1 rounded-full border border-[var(--line)] bg-[var(--panel)] p-1 backdrop-blur-md">
+        <div className="mb-8 grid grid-cols-2 gap-1 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-1 backdrop-blur-md sm:inline-flex sm:flex-wrap sm:rounded-full">
           {TABS.map((tab) => (
             <button
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
               className={[
-                "rounded-full px-4 py-2 text-[13px] font-medium transition-all duration-300",
+                "rounded-full px-4 py-2 text-center text-[13px] font-medium transition-all duration-300",
                 activeTab === tab.id
                   ? "bg-[var(--btn-bg)] text-[var(--btn-fg)]"
                   : "text-[var(--ink-softer)] hover:bg-[var(--glass-strong)] hover:text-[var(--ink)]",
@@ -363,14 +360,14 @@ export function PortfolioSection() {
                 reviewVisible ? "opacity-100" : "opacity-0",
               ].join(" ")}
             >
-              <div className="mb-6 flex flex-wrap gap-2">
+              <div className="mb-6 -mx-1 flex gap-2 overflow-x-auto px-1 pb-1 scrollbar-hide sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
                 {FILTERS.map((f) => (
                   <button
                     key={f.value}
                     type="button"
                     onClick={() => setFilter(f.value)}
                     className={[
-                      "rounded-full px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors",
+                      "shrink-0 whitespace-nowrap rounded-full px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors",
                       filter === f.value
                         ? "bg-[var(--btn-bg)] text-[var(--btn-fg)]"
                         : "border border-[var(--line)] bg-[var(--panel)] text-[var(--ink-softer)] hover:border-[var(--glow-accent)]/45 hover:text-[var(--glow-accent)]",
@@ -387,8 +384,13 @@ export function PortfolioSection() {
                 <p className="text-[var(--ink-faint)] italic">No projects in that category.</p>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-5">
-                  {filteredProjects.map((project) => (
-                    <ProjectCard key={project.slug} project={project} onOpen={setOpenProject} />
+                  {filteredProjects.map((project, i) => (
+                    <ProjectCard
+                      key={`${filter}-${project.slug}`}
+                      project={project}
+                      index={i}
+                      onOpen={setOpenProject}
+                    />
                   ))}
                 </div>
               )}
@@ -449,12 +451,31 @@ const PROJECTS: Project[] = [
       { label: "My role", value: "Architecture, backend, front end, mobile and brand. Built end to end." },
     ],
     tech: ["Go", "Next.js", "TypeScript", "PostgreSQL", "Docker", "Tailwind", "React Native"],
-    tags: ["live", "platform"],
+    tags: ["live", "platform", "cloud"],
     links: [
       { label: "findmyhomeuganda.com", href: "https://www.findmyhomeuganda.com" },
-      { label: "web app", href: "https://findmyhome-delta.vercel.app", muted: true },
+      { label: "web app", href: "https://findmyhome-web-prophy.vercel.app", muted: true },
     ],
     meta: "Private source · 5 repositories",
+  },
+  {
+    slug: "munnoug",
+    title: "Munno UG",
+    tag: "Web · Streaming",
+    live: true,
+    preview: "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600&h=400&fit=crop",
+    description:
+      "A streaming platform for Ugandan films and Luganda-translated movies — built for a local audience that the big streaming services ignore.",
+    details: [
+      {
+        label: "Role",
+        value: "Designed and developed end to end — catalogue, browsing and playback for Ugandan and Luganda-translated films.",
+      },
+    ],
+    tech: ["Next.js", "React", "Cloudflare"],
+    tags: ["live", "platform", "cloud"],
+    links: [{ label: "munnoug.com", href: "https://www.munnoug.com" }],
+    meta: "Private source",
   },
   {
     slug: "campus-library",
@@ -468,7 +489,7 @@ const PROJECTS: Project[] = [
       {
         label: "System",
         value:
-          "TypeScript monorepo — an SSR Next.js catalog, separately-originated admin panel, shared Express REST API and a Prisma schema package.",
+          "TypeScript monorepo — an SSR Next.js catalog, shared Express REST API and a Prisma schema package.",
       },
       {
         label: "Engineering",
@@ -482,10 +503,9 @@ const PROJECTS: Project[] = [
       },
     ],
     tech: ["TypeScript", "Next.js", "Express", "Prisma", "PostgreSQL", "Cloudflare R2", "Docker Compose"],
-    tags: ["live", "platform"],
+    tags: ["live", "platform", "cloud", "security"],
     links: [
       { label: "campuslibrary.xyz", href: "https://www.campuslibrary.xyz" },
-      { label: "admin panel", href: "https://admin.campuslibrary.xyz", muted: true },
     ],
     meta: "Private source · monorepo",
   },
@@ -504,9 +524,9 @@ const PROJECTS: Project[] = [
       },
     ],
     tech: ["TypeScript", "Next.js", "Prisma", "PostgreSQL", "Docker"],
-    tags: ["live", "ai", "oss"],
+    tags: ["live", "ai", "oss", "security"],
     links: [
-      { label: "Live app", href: "https://kp-whatsapp-frontend.vercel.app" },
+      { label: "Live app", href: "https://frontend-ecru-beta-63.vercel.app/" },
       { label: "Source", href: "https://github.com/Profy256/KP-WHATSAPP", muted: true },
     ],
     meta: "Public source",
@@ -596,7 +616,7 @@ const PROJECTS: Project[] = [
       },
     ],
     tech: ["Python", "JavaScript", "Docker", "Makefile"],
-    tags: ["ai", "oss"],
+    tags: ["ai", "oss", "security"],
     links: [
       { label: "Source on GitHub", href: "https://github.com/Profy256/Drug-stock-predictor" },
     ],
@@ -620,6 +640,27 @@ const PROJECTS: Project[] = [
     tags: ["devtool", "ai", "oss"],
     links: [
       { label: "Source on GitHub", href: "https://github.com/Profy256/Profy-dev" },
+    ],
+    meta: "Public source",
+  },
+  {
+    slug: "profycode",
+    title: "ProfyCode",
+    tag: "Developer Tool · AI Agents",
+    live: false,
+    preview: "https://images.unsplash.com/photo-1516116216624-53e697fedbea?w=600&h=400&fit=crop",
+    description:
+      "An engineering constitution for AI coding agents — a reusable rule set and skill library that steers agents toward production-grade code without repeated prompting.",
+    details: [
+      {
+        label: "Idea",
+        value: "Write the standards once, then let every agent session inherit them.",
+      },
+    ],
+    tech: ["Shell", "AI Agents"],
+    tags: ["devtool", "ai", "oss"],
+    links: [
+      { label: "Source on GitHub", href: "https://github.com/Profy256/profycode" },
     ],
     meta: "Public source",
   },
@@ -670,15 +711,15 @@ const PROJECTS: Project[] = [
     live: true,
     preview: "https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=600&h=400&fit=crop",
     description:
-      "Hand-built, dependency-light, and deliberately fast — semantic HTML, a single stylesheet, a little vanilla JavaScript, structured data for search engines.",
+      "Deliberately fast and fully custom — a statically exported Next.js site with its own design system, scroll-choreographed motion and structured metadata for search engines.",
     details: [
       {
         label: "Build",
-        value: "No build step at all. Source is public.",
+        value: "Next.js App Router as a static export, built and deployed by GitHub Actions.",
       },
     ],
-    tech: ["HTML", "CSS", "Vanilla JS", "JSON-LD", "GitHub Pages"],
-    tags: ["oss"],
+    tech: ["Next.js", "TypeScript", "Tailwind CSS", "GitHub Actions"],
+    tags: ["oss", "cloud"],
     links: [
       { label: "Source on GitHub", href: "https://github.com/Profy256/Profy256.github.io" },
     ],
@@ -729,6 +770,18 @@ const ACHIEVEMENTS: Achievement[] = [
     description:
       "Katafa with scheduled model runs, a Go + PL/pgSQL modelling pipeline and its own CI.",
   },
+  {
+    id: "ach-4",
+    title: "Capture the Flag — EastCon Cybersecurity Symposium 2026",
+    description:
+      "Competed in the CTF at the national cybersecurity symposium run by Milima Security and the National Cybersecurity Awareness Campaign.",
+  },
+  {
+    id: "ach-5",
+    title: "DevFest Hackathon Kampala 2026",
+    description:
+      "Hackathon at IUEA Kansanga, building alongside Kampala's developer community.",
+  },
 ];
 
 const TECH_STACK: TechCategory[] = [
@@ -768,6 +821,35 @@ const TECH_STACK: TechCategory[] = [
     id: "devops",
     label: "DevOps & Platform",
     items: ["Linux", "Docker", "Docker Compose", "GitHub Actions", "Make", "Vercel", "GitHub Pages"],
+  },
+  {
+    id: "cloud",
+    label: "Cloud & Infrastructure",
+    items: [
+      "Cloudflare (DNS, Workers, R2)",
+      "Vercel",
+      "Docker",
+      "Linux server administration",
+      "GitHub Actions CI/CD",
+      "Reverse proxies",
+      "Object storage",
+      "Secrets & environment management",
+    ],
+  },
+  {
+    id: "security",
+    label: "Security & Ethical Hacking",
+    items: [
+      "OWASP Top 10",
+      "Web app penetration testing",
+      "Kali Linux",
+      "Burp Suite",
+      "Nmap",
+      "Vulnerability assessment",
+      "API & auth security",
+      "RBAC & least privilege",
+      "Linux hardening",
+    ],
   },
   {
     id: "tools",

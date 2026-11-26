@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter_Tight, Sora, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeAndPreloaderProvider } from "@/components/providers/ThemeAndPreloaderProvider";
+import { BASE_PATH } from "@/lib/basePath";
 
 const sans = Inter_Tight({
   subsets: ["latin"],
@@ -38,32 +39,31 @@ export const metadata: Metadata = {
     template: "%s | Kafeero Proferious",
   },
   description:
-    "Software engineer in Kampala, Uganda. I build production marketplaces, AI platforms and developer tools with Go, TypeScript, Next.js and Python.",
-  metadataBase: new URL("https://profy256.github.io/portfolio-app/"),
+    "Software engineer in Kampala, Uganda. I build production marketplaces, AI platforms and developer tools with Go, TypeScript, Next.js, Java and Python — deployed on infrastructure I run, and tested with ethical hacking practice.",
+  metadataBase: new URL("https://profy256.github.io/"),
   openGraph: {
     type: "website",
-    url: "/portfolio-app/",
+    url: "/",
     title: "Kafeero Proferious — Software Engineer",
     description:
-      "Production marketplaces, AI platforms and developer tools in Go, TypeScript, Next.js and Python.",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Kafeero Proferious portfolio" }],
+      "Production marketplaces, AI platforms and developer tools — engineering, cloud and application security.",
+    images: [
+      { url: `${BASE_PATH}/og.png`, width: 1200, height: 630, alt: "Kafeero Proferious portfolio" },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Kafeero Proferious — Software Engineer",
-    description: "Production marketplaces, AI platforms and developer tools.",
-    images: ["/og.png"],
+    description: "Production marketplaces, AI platforms and developer tools — cloud and security too.",
+    images: [`${BASE_PATH}/og.png`],
   },
   icons: {
-    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    icon: [{ url: `${BASE_PATH}/favicon.svg`, type: "image/svg+xml" }],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f5f1" },
-    { media: "(prefers-color-scheme: dark)", color: "#070810" },
-  ],
+  themeColor: "#f6f5f1",
   width: "device-width",
   initialScale: 1,
 };
@@ -80,6 +80,13 @@ export default function RootLayout({
       className={`${sans.variable} ${display.variable} ${serif.variable} ${mono.variable}`}
     >
       <body className="antialiased">
+        {/* Applies the stored theme before first paint so light mode is the default
+            without a dark flash for visitors who have never toggled. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var t="light";try{var s=localStorage.getItem("kp-theme");if(s==="dark"||s==="light")t=s;}catch(e){}document.documentElement.setAttribute("data-theme",t);})();`,
+          }}
+        />
         <ThemeAndPreloaderProvider>{children}</ThemeAndPreloaderProvider>
       </body>
     </html>

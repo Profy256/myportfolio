@@ -35,6 +35,7 @@ export default {
         shine: "shine 4.5s ease-in-out infinite",
         "rise-in": "riseIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) both",
         "fade-in": "fadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) both",
+        "card-in": "cardIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both",
       },
       keyframes: {
         spin: { to: { transform: "rotate(360deg)" } },
@@ -63,6 +64,10 @@ export default {
         fadeIn: {
           from: { opacity: "0", transform: "translateY(8px)" },
           to: { opacity: "1", transform: "translateY(0)" },
+        },
+        cardIn: {
+          from: { opacity: "0" },
+          to: { opacity: "1" },
         },
       },
       backgroundImage: {

@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import Image from "next/image";
 import { SectionHead } from "@/components/ui/Primitives";
 import { CountUp, Reveal } from "@/components/ui/Motion";
+import { BASE_PATH } from "@/lib/basePath";
 
 const EDUCATION = [
   {
@@ -11,11 +12,19 @@ const EDUCATION = [
     date: "2026 — present",
     title: "B.Sc. Software Engineering",
     org: "Kampala International University — Kampala, Uganda",
-    focus: "Building and shipping production platforms alongside coursework.",
+    focus: "Member, XP KAIZEN Research Group. Building and shipping production platforms alongside coursework.",
   },
 ];
 
 const EXPERIENCE = [
+  {
+    id: "bluerhea",
+    date: "Present",
+    title: "Junior Software Engineer",
+    org: "Bluerhea Technologies",
+    focus:
+      "Professional engineering work across web, desktop and mobile applications and AI-powered tooling.",
+  },
   {
     id: "goheza",
     date: "Mar — Apr 2026",
@@ -71,12 +80,12 @@ function TiltPortrait() {
         style={{ transform: tilt || "rotateY(0deg) rotateX(0deg)" }}
       >
         <Image
-          src="/portrait.jpg"
+          src={`${BASE_PATH}/headshot.jpg`}
           alt="Kafeero Proferious"
           fill
           priority
           sizes="(max-width: 1024px) 90vw, 420px"
-          className="object-cover object-[center_32%] transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]"
+          className="object-cover object-[center_42%] transition-transform duration-[900ms] ease-out group-hover:scale-[1.04]"
         />
 
         <div className="absolute inset-0 bg-gradient-to-t from-[#05070c] via-[#05070c]/25 to-transparent" />
@@ -102,7 +111,7 @@ function TiltPortrait() {
             Kafeero Proferious
           </p>
           <p className="mt-0.5 text-[13px] text-white/70">
-            Software Engineer · Brand &amp; systems
+            Software Engineer · Cloud &amp; security
           </p>
         </div>
 
@@ -163,7 +172,11 @@ export function AboutSection() {
             <Reveal delay={140}>
               <div className="space-y-4 text-[15px] leading-relaxed text-[var(--ink-softer)]">
                 <p>
-                  I&apos;m a Software Engineering student at{" "}
+                  I&apos;m a Junior Software Engineer at{" "}
+                  <strong className="font-semibold text-[var(--ink)]">
+                    Bluerhea Technologies
+                  </strong>{" "}
+                  and a Software Engineering student at{" "}
                   <strong className="font-semibold text-[var(--ink)]">
                     Kampala International University
                   </strong>
@@ -196,28 +209,43 @@ export function AboutSection() {
                   <strong className="font-semibold text-[var(--ink)]">AI infrastructure</strong>:
                   local model gateways, agent tooling, prompt-driven IDEs and prediction systems.
                 </p>
+                <p>
+                  I also work on the two things that decide whether a product survives:
+                  the{" "}
+                  <strong className="font-semibold text-[var(--ink)]">cloud it runs on</strong> —
+                  containers, pipelines, Linux hosts and Cloudflare storage — and its{" "}
+                  <strong className="font-semibold text-[var(--ink)]">security</strong>. I practise
+                  ethical hacking, so I test my own applications against the OWASP Top 10 and
+                  harden authentication, access control and secrets handling before anyone else
+                  gets the chance.
+                </p>
               </div>
             </Reveal>
 
             <Reveal delay={200}>
-              <div className="flex items-center gap-4 rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-4 backdrop-blur-md">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#1ed760] text-lg font-bold text-black">
-                  ♪
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--ink-faint)]">
-                    Now playing
-                  </p>
-                  <p className="text-sm font-semibold text-[var(--ink)]">NgodingTime</p>
-                </div>
-                <a
-                  href="https://open.spotify.com/playlist/37i9dQZF1DX51mk9KQ1RbP"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="shrink-0 rounded-full border border-[var(--line-strong)] px-3 py-1.5 text-[11px] font-semibold text-[var(--ink-muted)] transition-colors hover:border-[#1ed760] hover:text-[#1ed760]"
-                >
-                  Listen
-                </a>
+              <div className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-4 backdrop-blur-md">
+                <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-[var(--ink-faint)]">
+                  Current focus
+                </p>
+                <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                  {[
+                    { label: "Cloud & platform", note: "Docker · Linux · CI/CD" },
+                    { label: "App security", note: "OWASP · hardening" },
+                    { label: "AI infrastructure", note: "Go · Python · agents" },
+                  ].map((focus) => (
+                    <li key={focus.label} className="flex items-start gap-2">
+                      <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--glow-accent)]" />
+                      <span className="min-w-0">
+                        <span className="block text-[13px] font-semibold text-[var(--ink)]">
+                          {focus.label}
+                        </span>
+                        <span className="block font-mono text-[10px] tracking-[0.04em] text-[var(--ink-faint)]">
+                          {focus.note}
+                        </span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </Reveal>
           </div>

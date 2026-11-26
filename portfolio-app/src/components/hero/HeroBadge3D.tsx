@@ -4,6 +4,7 @@ import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useLoader } from "@react-three/fiber";
 import { Float, RoundedBox, useCursor } from "@react-three/drei";
 import * as THREE from "three";
+import { BASE_PATH } from "@/lib/basePath";
 
 const CARD_W = 1.16;
 const CARD_H = 1.56;
@@ -158,7 +159,7 @@ function drawCard(img: HTMLImageElement | null): HTMLCanvasElement {
   ctx.clip();
   ctx.fillStyle = "#151b28";
   ctx.fillRect(px, py, pw, ph);
-  if (img) drawCover(ctx, img, px, py, pw, ph, 0.53, 0.29, 0.44);
+  if (img) drawCover(ctx, img, px, py, pw, ph, 0.5, 0.44, 0.62);
   // keep the bottom of the photo readable
   const shade = ctx.createLinearGradient(0, py + ph - 120, 0, py + ph);
   shade.addColorStop(0, "rgba(8,10,16,0)");
@@ -248,7 +249,7 @@ function Badge({
   setHover: (v: boolean) => void;
   pointer: Pointer;
 }) {
-  const photo = useLoader(THREE.TextureLoader, "/portrait.jpg");
+  const photo = useLoader(THREE.TextureLoader, `${BASE_PATH}/headshot.jpg`);
   const swingRef = useRef<THREE.Group>(null);
   const tiltRef = useRef<THREE.Group>(null);
   const [face, setFace] = useState<HTMLCanvasElement | null>(null);

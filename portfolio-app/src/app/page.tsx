@@ -2,6 +2,7 @@ import { AuroraBackground } from "@/components/ui/AuroraBackground";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { HeroSection } from "@/components/hero/HeroSection";
 import { AboutSection } from "@/components/about/AboutSection";
+import { ExpertiseSection } from "@/components/expertise/ExpertiseSection";
 import { PortfolioSection } from "@/components/portfolio/PortfolioSection";
 import { Reveal } from "@/components/ui/Motion";
 import { ContactActions } from "@/components/contact/ContactActions";
@@ -15,6 +16,7 @@ export default function HomePage() {
       <main className="relative z-10">
         <HeroSection />
         <AboutSection />
+        <ExpertiseSection />
         <PortfolioSection />
 
         <section id="contact" className="relative scroll-mt-24 px-5 py-24 md:px-8 md:py-32">
@@ -38,15 +40,15 @@ export default function HomePage() {
 
                 <p className="eyebrow mb-6 flex items-center justify-center gap-3">
                   <span className="h-px w-8 bg-[var(--glow-accent)]/70" />
-                  03 — Contact
+                  04 — Contact
                 </p>
                 <h2 className="display-lg mx-auto max-w-3xl">
                   Let&apos;s build something{" "}
                   <span className="serif-accent">worth shipping</span>.
                 </h2>
                 <p className="mx-auto mt-6 max-w-xl text-[15px] leading-relaxed text-[var(--ink-softer)]">
-                  Open to remote software engineering roles, contract work and collaborations.
-                  I reply to every message.
+                  Open to remote software engineering, cloud and security work — roles,
+                  contract projects and collaborations. I reply to every message.
                 </p>
 
                 <ContactActions />

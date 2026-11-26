@@ -1,6 +1,7 @@
 "use client";
 
 import { type Project } from "@/lib/data";
+import { BASE_PATH } from "@/lib/basePath";
 
 const TECH_SLUG_MAP: Record<string, string> = {
   "Go": "go",
@@ -118,16 +119,40 @@ export function ProjectCover({ project }: { project: Project }) {
   const bg = gradientFromSlugs(slugs);
 
   if (!project.logo) {
-    return null;
+    const initials = project.title
+      .split(/\s+/)
+      .map((word) => word[0])
+      .join("")
+      .slice(0, 2)
+      .toUpperCase();
+
+    return (
+      <div
+        className="relative h-full min-h-[11rem] w-full overflow-hidden rounded-xl border border-[var(--line)] bg-[#080a11]"
+        aria-hidden
+      >
+        <div className="absolute inset-0" style={{ backgroundImage: bg, opacity: 0.4 }} />
+        <div className="absolute inset-0 bg-[#070810]/70" />
+        <div className="grid-veil absolute inset-0 opacity-50" />
+        <span className="pointer-events-none absolute -right-1 top-1/2 -translate-y-[58%] font-display text-[5.25rem] font-extrabold leading-none tracking-tighter text-white/[0.07]">
+          {initials}
+        </span>
+        <div className="absolute inset-x-4 bottom-4">
+          <p className="truncate font-mono text-[10px] uppercase tracking-[0.16em] text-white/80">
+            {project.tech.slice(0, 3).join(" · ")}
+          </p>
+        </div>
+      </div>
+    );
   }
 
   return (
     <div
-      className="relative h-44 w-full rounded-xl overflow-hidden border border-[var(--line)] bg-[var(--space-raised)]"
+      className="relative h-full min-h-[11rem] w-full rounded-xl overflow-hidden border border-[var(--line)] bg-[var(--space-raised)]"
       style={{ backgroundImage: bg }}
     >
       <img
-        src={project.logo}
+        src={`${BASE_PATH}${project.logo}`}
         alt={`${project.title} logo`}
         className="absolute inset-0 h-full w-full object-contain p-6"
       />
